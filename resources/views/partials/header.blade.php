@@ -83,12 +83,6 @@
                     <a href="{{ lroute('category.show', ['slug' => $catSlug]) }}" class="ix-mega-link">{{ $cat->name }}</a>
                 @endforeach
             </div>
-            <div class="ix-mega-foot">
-                <a href="{{ lroute('products.index') }}" class="ix-mega-all">
-                    {{ __('frontend.nav.all_products') }}
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
-                </a>
-            </div>
         </div>
     </div>
     @endif

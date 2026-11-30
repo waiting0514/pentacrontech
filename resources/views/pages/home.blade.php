@@ -9,14 +9,7 @@
     $arrow = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>';
     $catUrl = fn ($cat) => lroute('category.show', ['slug' => $cat->slug ?: (collect($cat->getTranslations('slug'))->first() ?: 'category')]);
     $validBanners = isset($banners) ? $banners->filter(fn ($b) => !empty($b->pc_image_url))->values() : collect();
-    $apps = collect(range(1, 6))->map(fn ($i) => [
-        'no' => sprintf('%02d', $i),
-        'en' => $t("app{$i}_t"),
-        'zh' => $t("app{$i}_z"),
-        'desc' => $t("app{$i}_d"),
-    ])->values();
-    $featured = $featuredProducts->first();
-    $featuredImg = $featured ? ($featured->primaryImage ?? $featured->images->first()) : null;
+
 @endphp
 
 @section('content')
@@ -77,7 +70,7 @@
             <p class="ix-body-lg" style="color:#A9B6C4;max-width:560px">{{ $site?->meta_description ?: $t('hero_desc') }}</p>
             <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
                 <a href="{{ lroute('products.index') }}" class="ix-btn ix-btn-p">{{ $t('hero_cta1') }} {!! $arrow !!}</a>
-                <a href="#solutions" class="ix-btn ix-btn-gd">{{ $t('hero_cta2') }}</a>
+                <a href="{{ lroute('contact') }}" class="ix-btn ix-btn-gd">{{ $t('hero_cta2') }}</a>
             </div>
         </div>
     </div>
@@ -105,7 +98,12 @@
                 </h2>
             </div>
             <div class="ix-sh-r">
-                <p style="margin:0;font-size:15.5px;line-height:1.75;color:#4A5868">{{ $t('m_desc') }}</p>
+                <div style="display:flex;flex-direction:column;gap:14px;font-size:15.5px;line-height:1.75;color:#4A5868">
+                    <p style="margin:0">With our fleet of award-winning in-house 5-axis CNC machines, Pentacron by Hanretec is geared to meet challenging machining requirements. Our machines are developed, produced, and maintained in our own facility, and tried and tested by various partners.</p>
+                    <p style="margin:0">We can machine punishing materials like ceramics and carbon fibre.</p>
+                    <p style="margin:0">We can die cast parts to help cut down costs – we're not limited to billet machining.</p>
+                    <p style="margin:0">We can deliver precise parts at scale, because that's what our machines are built and tested for.</p>
+                </div>
                 <a href="{{ lroute('products.index') }}" class="ix-alink text-ink">{{ $t('m_all') }} {!! $arrow !!}</a>
             </div>
         </div>
@@ -127,17 +125,7 @@
                     </div>
                 </a>
             @endforeach
-            <a href="#solutions" class="ix-mcard ix-zoom ix-m-d ix-dark">
-                <div class="ix-ph"></div>
-                <div class="ix-m-meta">
-                    <span class="ix-m-idx" style="color:#A9B6C4"><b style="color:#5AB4EC">{{ sprintf('%02d', $featuredCategories->count() + 1) }}</b>Automation</span>
-                    <h3 class="ix-m-name" style="font-size:clamp(28px,2.8vw,42px)">{{ $t('auto_card_t') }}
-                        <span class="ix-h-zh" style="display:block;font-size:.5em;font-weight:500;color:#C3D3E3;text-transform:none;margin-top:8px">{{ $t('auto_card_z') }}</span>
-                    </h3>
-                    <p style="margin:0;font-size:15px;line-height:1.7;color:#A9B6C4;max-width:46ch">{{ $t('auto_card_d') }}</p>
-                    <span class="ix-alink text-white">{{ $t('auto_card_l') }} {!! $arrow !!}</span>
-                </div>
-            </a>
+
         </div>
         @else
         <p class="text-center py-16 text-muted">{{ __('frontend.home.no_categories') }}</p>
@@ -145,199 +133,7 @@
     </div>
 </section>
 
-{{-- ========== FEATURED MACHINE (latest product) ========== --}}
-@if($featured)
-<section class="ix-sec bg-lsteel">
-    <div class="ix-wrap ix-feat">
-        <div class="ix-feat-img">
-            <div class="ix-ph light">
-                @if($featuredImg)
-                <img src="{{ asset('storage/' . $featuredImg->paths['thumb']) }}" alt="{{ $featured->name }}" loading="lazy" style="object-fit:contain">
-                @endif
-            </div>
-        </div>
-        <div class="ix-feat-info">
-            <p class="ix-eyebrow text-steel"><b>02</b> — {{ $t('feat_eyebrow') }}</p>
-            <div style="display:flex;flex-direction:column;gap:14px">
-                <h2 class="ix-model">{{ $featured->name }}</h2>
-            </div>
-            <p style="margin:0;font-size:15.5px;line-height:1.8;color:#4A5868">{{ Str::limit(strip_tags($featured->description), 220) }}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:12px">
-                <a href="{{ lroute('products.show', ['id' => $featured->id, 'slug' => $featured->slug ?: 'product']) }}" class="ix-btn ix-btn-p">{{ $t('feat_view') }} {!! $arrow !!}</a>
-                <a href="{{ lroute('contact') }}" class="ix-btn ix-btn-gl">{{ $t('feat_quote') }}</a>
-            </div>
-        </div>
-    </div>
-</section>
-@endif
 
-{{-- ========== AUTOMATION ========== --}}
-<section class="ix-sec ix-dark" id="solutions" style="background:#082A4A">
-    <div class="ix-wrap">
-        <div class="ix-sh" style="margin-bottom:clamp(56px,8vw,112px)">
-            <div class="ix-sh-l">
-                <p class="ix-eyebrow" style="color:#A9B6C4"><b>03</b> — {{ $t('auto_eyebrow') }}</p>
-                <h2 style="margin:0;display:flex;flex-direction:column;gap:20px">
-                    <span class="ix-d-lg" lang="en">{{ $t('auto_a') }}<br>{{ $t('auto_b') }}<span style="color:#5AB4EC">.</span></span>
-                    <span class="ix-h-zh" style="font-size:clamp(20px,1.8vw,26px);color:#C3D3E3">{{ $t('auto_zh') }}</span>
-                </h2>
-            </div>
-            <div class="ix-sh-r"><p class="ix-muted" style="margin:0;font-size:15.5px;line-height:1.8">{{ $t('auto_desc') }}</p></div>
-        </div>
-        <ol class="ix-rail">
-            @foreach(range(1, 6) as $i)
-            <li class="ix-step {{ $i === 6 ? 'end' : '' }}">
-                <span class="ix-sn">{{ sprintf('%02d', $i) }}</span>
-                <span style="font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase" lang="en">{{ $t("auto_step{$i}") }}</span>
-                <span style="font-size:14px;color:#A9B6C4">{{ $t("auto_step{$i}_z") }}</span>
-            </li>
-            @endforeach
-        </ol>
-        <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:clamp(48px,6vw,96px)">
-            <div class="ix-ph" style="grid-column:span 12;min-height:300px;background-color:#0B3358"></div>
-            <div style="grid-column:span 12;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:32px;padding:40px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13)">
-                <div style="display:flex;flex-direction:column;gap:12px;max-width:520px">
-                    <span class="ix-mono" style="font-size:11.5px;letter-spacing:.14em;color:#5AB4EC;text-transform:uppercase">{{ $t('auto_scope') }}</span>
-                    <p style="margin:0;font-size:22px;font-weight:600;line-height:1.45">{{ $t('auto_scope_t') }}<br><span style="color:#A9B6C4;font-weight:400;font-size:16px">{{ $t('auto_scope_s') }}</span></p>
-                </div>
-                <a href="{{ lroute('contact') }}" class="ix-btn ix-btn-w">{{ $t('auto_btn') }} {!! $arrow !!}</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ========== APPLICATIONS ========== --}}
-<section class="ix-sec bg-white" id="applications">
-    <div class="ix-wrap" x-data="{ sel: 0, apps: {{ Js::from($apps) }} }">
-        <div class="ix-sh">
-            <div class="ix-sh-l">
-                <p class="ix-eyebrow text-steel"><b>04</b> — {{ $t('apps_eyebrow') }}</p>
-                <h2 style="margin:0;display:flex;flex-direction:column;gap:18px">
-                    <span class="ix-d-lg" lang="en">{{ $t('apps_a') }}<br>{{ $t('apps_b') }}</span>
-                    <span class="ix-h-zh text-steel" style="font-size:clamp(20px,1.8vw,26px)">{{ $t('apps_zh') }}</span>
-                </h2>
-            </div>
-        </div>
-        <div class="ix-apps">
-            <ul class="ix-app-list">
-                <template x-for="(a, i) in apps" :key="a.no">
-                    <li>
-                        <button type="button" class="ix-app-btn" :class="{ on: sel === i }" @click="sel = i" :aria-pressed="(sel === i).toString()">
-                            <span class="an" x-text="a.no"></span>
-                            <span class="at"><span style="all:unset" lang="en" x-text="a.en"></span><span x-text="a.zh"></span></span>
-                            <svg class="aa" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
-                        </button>
-                    </li>
-                </template>
-            </ul>
-            <div class="ix-app-stage">
-                <div class="ix-ph"></div>
-                <div class="ix-app-card" aria-live="polite">
-                    <span class="ix-mono" style="font-size:12px;letter-spacing:.14em;color:#5AB4EC" x-text="apps[sel].no + ' / 06'"></span>
-                    <h3 style="margin:0;font-weight:800;font-stretch:112%;font-size:clamp(30px,3.4vw,52px);line-height:.95;text-transform:uppercase;letter-spacing:-.02em" lang="en" x-text="apps[sel].en"></h3>
-                    <p style="margin:0;font-size:15.5px;line-height:1.75;color:#C3D3E3;max-width:52ch" x-text="apps[sel].desc"></p>
-                    <a href="{{ lroute('products.index') }}" class="ix-alink ix-dark" style="align-self:flex-start">{{ $t('apps_more') }} {!! $arrow !!}</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ========== ENGINEERING METRICS ========== --}}
-<section class="ix-sec bg-off" id="technology">
-    <div class="ix-wrap">
-        <div class="ix-sh">
-            <div class="ix-sh-l">
-                <p class="ix-eyebrow text-steel"><b>05</b> — {{ $t('eng_eyebrow') }}</p>
-                <h2 style="margin:0;display:flex;flex-direction:column;gap:18px">
-                    <span class="ix-d-lg" lang="en">{{ $t('eng_a') }}<br>{{ $t('eng_b') }}</span>
-                    <span class="ix-h-zh text-steel" style="font-size:clamp(20px,1.8vw,26px)">{{ $t('eng_zh') }}</span>
-                </h2>
-            </div>
-        </div>
-        <div class="ix-stats">
-            @foreach(range(1, 3) as $i)
-            <div class="ix-stat">
-                <span class="ix-sv">{{ $t("stat{$i}_v") }}</span>
-                <span class="ix-sl">{{ $t("stat{$i}_l") }}</span>
-                <p style="margin:0;font-size:14.5px;line-height:1.7;color:#475569;max-width:30ch">{{ $t("stat{$i}_d") }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- ========== COMPANY ========== --}}
-<section id="about" class="ix-dark">
-    <div class="ix-co">
-        <div class="ix-co-img"><div class="ix-ph"></div></div>
-        <div class="ix-co-txt">
-            <p class="ix-eyebrow" style="color:#A9B6C4"><b>06</b> — {{ $t('co_eyebrow') }}</p>
-            <h2 style="margin:0;display:flex;flex-direction:column;gap:18px">
-                <span class="ix-d-lg" lang="en" style="font-size:clamp(36px,4.4vw,68px)">{{ $t('co_a') }}<br>{{ $t('co_b') }}<span style="color:#5AB4EC">.</span></span>
-                <span class="ix-h-zh" style="font-size:clamp(19px,1.6vw,23px);color:#C3D3E3">{{ $t('co_zh') }}</span>
-            </h2>
-            <p style="margin:0;font-size:15.5px;line-height:1.85;color:#A9B6C4">{{ $t('co_desc') }}</p>
-            <a href="{{ lroute('about') }}" class="ix-btn ix-btn-gd" style="align-self:flex-start">{{ $t('co_btn') }} {!! $arrow !!}</a>
-        </div>
-    </div>
-</section>
-
-{{-- ========== NEWS ========== --}}
-@if($latestNews->isNotEmpty())
-<section class="ix-sec bg-white" id="news">
-    <div class="ix-wrap">
-        <div class="ix-sh" style="margin-bottom:48px">
-            <div class="ix-sh-l">
-                <p class="ix-eyebrow text-steel"><b>07</b> — {{ $t('news_eyebrow') }}</p>
-                <h2 style="margin:0;display:flex;flex-direction:column;gap:18px">
-                    <span class="ix-d-lg" lang="en">{{ $t('news_t') }}</span>
-                    <span class="ix-h-zh text-steel" style="font-size:clamp(20px,1.8vw,26px)">{{ $t('news_zh') }}</span>
-                </h2>
-            </div>
-            <div class="ix-sh-r" style="align-items:flex-end"><a href="{{ lroute('news.index') }}" class="ix-alink text-ink">{{ $t('news_all') }} {!! $arrow !!}</a></div>
-        </div>
-        <div class="ix-news">
-            @php $lead = $latestNews->first(); @endphp
-            <a href="{{ lroute('news.show', ['id' => $lead->id, 'slug' => $lead->slug ?? 'news']) }}" class="ix-n-big ix-zoom">
-                <div class="ix-ph light">@if($lead->image_url)<img src="{{ $lead->image_url }}" alt="{{ $lead->title }}" loading="lazy">@endif</div>
-                <div class="ix-n-meta"><time datetime="{{ $lead->published_at?->toISOString() }}">{{ $lead->published_at?->format('Y.m.d') }}</time></div>
-                <h3 class="ix-n-t" style="font-size:clamp(22px,2.2vw,32px)">{{ $lead->title }}</h3>
-            </a>
-            <div class="ix-n-side">
-                @foreach($latestNews->skip(1) as $news)
-                <a href="{{ lroute('news.show', ['id' => $news->id, 'slug' => $news->slug ?? 'news']) }}" class="ix-n-row ix-zoom">
-                    <div style="display:flex;flex-direction:column;gap:14px">
-                        <div class="ix-n-meta"><time datetime="{{ $news->published_at?->toISOString() }}">{{ $news->published_at?->format('Y.m.d') }}</time></div>
-                        <h3 class="ix-n-t" style="font-size:18px">{{ $news->title }}</h3>
-                    </div>
-                    <div class="ix-ph light">@if($news->image_url)<img src="{{ $news->image_url }}" alt="{{ $news->title }}" loading="lazy">@endif</div>
-                </a>
-                @endforeach
-            </div>
-        </div>
-    </div>
-</section>
-@endif
-
-{{-- ========== CTA ========== --}}
-<section class="ix-cta ix-dark" id="contact">
-    <div class="ix-ph" aria-hidden="true"></div>
-    <div class="ix-cta-scrim"></div>
-    <div class="ix-wrap ix-cta-in">
-        <div style="grid-column:span 8;display:flex;flex-direction:column;gap:28px">
-            <p class="ix-eyebrow" style="color:#C3D3E3">{{ $t('cta_eyebrow') }}</p>
-            <h2 style="margin:0"><span class="ix-d-xl" lang="en" style="font-size:clamp(40px,6.6vw,104px)">{{ $t('cta_a') }}<br>{{ $t('cta_b') }}<span style="color:#5AB4EC">.</span></span></h2>
-            <p class="ix-body-lg" style="color:#C3D3E3;max-width:560px">{{ $t('cta_desc') }}</p>
-        </div>
-        <div style="grid-column:span 4;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
-            <a href="{{ lroute('contact') }}" class="ix-btn ix-btn-w">{{ $t('cta_btn') }} {!! $arrow !!}</a>
-            @if($site?->contact_phone || $site?->contact_email)
-            <span class="ix-mono" style="font-size:13px;color:#C3D3E3;letter-spacing:.06em">{{ collect([$site?->contact_phone, $site?->contact_email])->filter()->implode(' · ') }}</span>
-            @endif
-        </div>
-    </div>
-</section>
 @endsection
 
 @push('scripts')
