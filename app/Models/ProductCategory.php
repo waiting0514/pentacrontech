@@ -13,6 +13,7 @@ class ProductCategory extends Model
         'parent_id',
         'name',
         'slug',
+        'description',
         'sort_order',
         'is_active',
         'is_system',
@@ -22,6 +23,7 @@ class ProductCategory extends Model
     public $translatable = [
         'name',
         'slug',
+        'description',
     ];
 
     protected $casts = [

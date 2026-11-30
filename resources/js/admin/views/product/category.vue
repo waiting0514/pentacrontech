@@ -3,6 +3,7 @@ import { ref, computed, onMounted, getCurrentInstance } from 'vue';
 import { productCategoryService } from '../../../services';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import TranslatableInput from '../../components/TranslatableInput.vue';
+import TranslatableRichText from '../../components/TranslatableRichText.vue';
 import { useLanguageStore } from '../../store/modules/language';
 import { Plus, Delete } from '@element-plus/icons-vue';
 
@@ -21,7 +22,7 @@ const categoryImagePreview = ref(null);
 const removeImageFlag = ref(false);
 const fileInputRef = ref(null);
 
-const form = ref({ parent_id: null, name: {}, slug: {}, sort_order: 0, is_active: true });
+const form = ref({ parent_id: null, name: {}, slug: {}, description: {}, sort_order: 0, is_active: true });
 
 const fetchCategories = async () => {
     try {
@@ -35,7 +36,7 @@ const fetchCategories = async () => {
 const openCreate = () => {
     isEditing.value = false;
     editingId.value = null;
-    form.value = { parent_id: null, name: {}, slug: {}, sort_order: categories.value.length, is_active: true };
+    form.value = { parent_id: null, name: {}, slug: {}, description: {}, sort_order: categories.value.length, is_active: true };
     
     categoryImageFile.value = null;
     if (categoryImagePreview.value && !categoryImagePreview.value.startsWith('http')) {
@@ -67,6 +68,7 @@ const editCategory = (category) => {
         parent_id: category.parent_id || null,
         name: ensureObject(category.name),
         slug: ensureObject(category.slug),
+        description: ensureObject(category.description),
         sort_order: category.sort_order || 0,
         is_active: category.is_active,
     };
@@ -209,7 +211,7 @@ const saveCategory = async () => {
         }
 
         // Append multilingual fields
-        const langFields = ['name', 'slug'];
+        const langFields = ['name', 'slug', 'description'];
         langFields.forEach(field => {
             const values = form.value[field] || {};
             Object.keys(values).forEach(locale => {
@@ -326,7 +328,7 @@ onMounted(() => { languageStore.fetchLanguages(); fetchCategories(); });
       </el-table-column>
     </el-table>
 
-    <el-dialog v-model="showDialog" :title="isEditing ? $t('admin.categories.edit') : $t('admin.categories.create')" width="600px" destroy-on-close>
+    <el-dialog v-model="showDialog" :title="isEditing ? $t('admin.categories.edit') : $t('admin.categories.create')" width="900px" destroy-on-close>
       <el-form :model="form" label-width="120px">
         <!-- 新增父級分類選擇器，支援階層與一鍵清空 -->
         <el-form-item label="父級分類">
@@ -354,6 +356,9 @@ onMounted(() => { languageStore.fetchLanguages(); fetchCategories(); });
         </el-form-item>
         <el-form-item :label="$t('admin.categories.url_slug')">
           <TranslatableInput v-model="form.slug" :languages="languages" placeholder="electronics" />
+        </el-form-item>
+        <el-form-item label="分類描述">
+          <TranslatableRichText v-model="form.description" :languages="languages" />
         </el-form-item>
         <el-form-item :label="$t('admin.categories.sort_order')">
           <el-input-number v-model="form.sort_order" :min="0" />

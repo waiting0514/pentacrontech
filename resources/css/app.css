@@ -352,3 +352,22 @@ nav[role="navigation"] a:hover { background: var(--color-lsteel) !important; col
 /* Homepage banner carousel: keep a navy field behind the transparent header even if an image fails to load */
 .ix-banner { position: relative; width: 100%; background: var(--color-navy); min-height: clamp(360px, 45vw, 720px); }
 .ix-banner .swiper-slide img { width: 100%; height: auto; min-height: clamp(360px, 45vw, 720px); object-fit: cover; }
+
+/* ===== Category page ===== */
+.ix-cat-desc { font-size: 15.5px; line-height: 1.8; color: #4A5868; max-width: 800px; }
+.ix-cat-desc p { margin: 0 0 1em; }
+.ix-cat-desc p:last-child { margin-bottom: 0; }
+.ix-cat-desc h2, .ix-cat-desc h3 { color: #071A2B; font-weight: 700; margin: 1.4em 0 .6em; }
+.ix-cat-desc ul, .ix-cat-desc ol { padding-left: 1.4em; margin: .6em 0 1em; }
+.ix-cat-desc li { margin-bottom: .3em; }
+.ix-cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 900px) { .ix-cat-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .ix-cat-grid { grid-template-columns: 1fr; } }
+.ix-cat-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 2px; overflow: hidden; display: flex; flex-direction: column; }
+.ix-cat-img { aspect-ratio: 4/3; overflow: hidden; background: #EEF2F5; }
+.ix-cat-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.ix-cat-card:hover .ix-cat-img img { transform: scale(1.04); }
+.ix-cat-img-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #071A2B; }
+.ix-cat-info { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.ix-cat-name { margin: 0; font-size: 16px; font-weight: 700; color: #071A2B; line-height: 1.3; }
+.ix-cat-text { margin: 0; font-size: 14px; line-height: 1.65; color: #64748B; }

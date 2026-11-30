@@ -111,22 +111,17 @@ class ProductController extends Controller
             ->where('is_active', true)
             ->firstOrFail();
 
-        $categories = ProductCategory::where('is_active', true)
-            ->orderBy('sort_order')
-            ->get();
-
         $categoryIds = $this->getCategoryIdsRecursive($category);
 
         $products = Product::with(['primaryImage', 'images'])
             ->whereIn('category_id', $categoryIds)
             ->latest()
-            ->paginate(12);
+            ->get();
 
-        return view('products.index', [
+        return view('products.category', [
             'site' => $site,
+            'category' => $category,
             'products' => $products,
-            'categories' => $categories,
-            'currentCategory' => $category,
             'metaTitle' => $category->name ?: __('frontend.product.list'),
             'metaDescription' => __('frontend.product.category_meta_description', ['name' => $category->name]),
         ]);

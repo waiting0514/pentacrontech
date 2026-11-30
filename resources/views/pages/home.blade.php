@@ -99,7 +99,7 @@
             </div>
             <div class="ix-sh-r">
                 <div style="display:flex;flex-direction:column;gap:14px;font-size:15.5px;line-height:1.75;color:#4A5868">
-                    <p style="margin:0">With our fleet of award-winning in-house 5-axis CNC machines, Pentacron by Hanretec is geared to meet challenging machining requirements. Our machines are developed, produced, and maintained in our own facility, and tried and tested by various partners.</p>
+                    <p style="margin:0">With our fleet of <a href="https://www.taiwanexcellence.org/en/award/product/1110216" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">award-winning</a> in-house 5-axis CNC machines, Pentacron by Hanretec is geared to meet challenging machining requirements. Our machines are developed, produced, and maintained in our own facility, and tried and tested by various partners.</p>
                     <p style="margin:0">We can machine punishing materials like ceramics and carbon fibre.</p>
                     <p style="margin:0">We can die cast parts to help cut down costs – we're not limited to billet machining.</p>
                     <p style="margin:0">We can deliver precise parts at scale, because that's what our machines are built and tested for.</p>

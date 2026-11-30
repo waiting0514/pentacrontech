@@ -14,6 +14,7 @@ class ProductCategoryResource extends JsonResource
             'parent_id' => $this->parent_id,
             'name' => $this->getTranslations('name'),
             'slug' => $this->getTranslations('slug'),
+            'description' => $this->getTranslations('description'),
             'sort_order' => $this->sort_order,
             'is_active' => $this->is_active,
             'is_system' => $this->is_system,
