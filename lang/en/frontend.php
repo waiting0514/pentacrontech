@@ -40,7 +40,7 @@ return [
             'm_zh' => 'Machines engineered for volume production',
             'm_desc' => 'From single machines to fully automated lines. Choose the series that fits your part size, material and capacity.',
             'm_all' => 'View all machines',
-            'explore_series' => 'Explore Series',
+            'explore_series' => 'View Detail',
             'auto_card_t' => 'Automation Solutions',
             'auto_card_z' => 'Automation integration',
             'auto_card_d' => 'Machine, robot, fixture and material handling integrated into one production cell built for long unattended runs.',

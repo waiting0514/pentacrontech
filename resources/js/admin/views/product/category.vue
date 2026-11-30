@@ -312,6 +312,12 @@ onMounted(() => { languageStore.fetchLanguages(); fetchCategories(); });
       
       <el-table-column :label="$t('admin.categories.sort_order')" prop="sort_order" width="100" align="center" />
       
+      <el-table-column label="狀態" width="80" align="center">
+        <template #default="{ row }">
+          <el-tag :type="row.is_active ? 'success' : 'danger'" size="small">{{ row.is_active ? '啟用' : '停用' }}</el-tag>
+        </template>
+      </el-table-column>
+
       <el-table-column :label="$t('admin.table.actions')" width="160" align="center">
         <template #default="{ row }">
           <el-button type="primary" link @click="editCategory(row)">{{ $t('admin.actions.edit') }}</el-button>
@@ -351,6 +357,9 @@ onMounted(() => { languageStore.fetchLanguages(); fetchCategories(); });
         </el-form-item>
         <el-form-item :label="$t('admin.categories.sort_order')">
           <el-input-number v-model="form.sort_order" :min="0" />
+        </el-form-item>
+        <el-form-item label="前台顯示">
+          <el-switch v-model="form.is_active" active-text="啟用" inactive-text="停用" />
         </el-form-item>
         <el-form-item label="分類縮圖">
           <div style="display: flex; align-items: center; gap: 15px;">

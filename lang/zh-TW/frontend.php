@@ -40,7 +40,7 @@ return [
             'm_zh' => '為量產而生的加工設備',
             'm_desc' => '從單機加工到全自動產線，依照工件尺寸、材料與產能需求，選擇合適的機台系列。',
             'm_all' => '查看全部機台',
-            'explore_series' => 'Explore Series',
+            'explore_series' => 'View Detail',
             'auto_card_t' => 'Automation Solutions',
             'auto_card_z' => '自動化整合方案',
             'auto_card_d' => '機台、機械手臂、治具與物料搬運整合為一條可長時間運轉的生產單元。',
