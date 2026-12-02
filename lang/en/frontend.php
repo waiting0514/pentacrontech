@@ -212,7 +212,7 @@ return [
         'related' => 'Related Products',
         'downloads' => 'Downloads',
         'download_pdf' => 'Download PDF',
-        'no_products' => 'No products available',
+        'no_products' => 'No services available',
         'add_to_cart' => 'Add to Cart',
         'buy_now' => 'Buy Now',
         'out_of_stock' => 'Out of Stock',
