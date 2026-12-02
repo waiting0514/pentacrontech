@@ -90,15 +90,15 @@
 <section class="ix-sec bg-white" id="machines">
     <div class="ix-wrap">
         <div class="ix-sh">
-            <div class="ix-sh-l">
+            <!-- <div class="ix-sh-l">
                 <p class="ix-eyebrow text-steel"><b>01</b> — {{ $t('m_eyebrow') }}</p>
                 <h2 style="margin:0;display:flex;flex-direction:column;gap:18px">
                     <span class="ix-d-lg" lang="en">{{ $t('m_a') }}<br>{{ $t('m_b') }}</span>
                     <span class="ix-h-zh text-steel" style="font-size:clamp(20px,1.8vw,26px)">{{ $t('m_zh') }}</span>
                 </h2>
-            </div>
-            <div class="ix-sh-r">
-                <div style="display:flex;flex-direction:column;gap:14px;font-size:15.5px;line-height:1.75;color:#4A5868">
+            </div> -->
+            <div class="ix-sh-r" style="grid-column:span 12">
+                <div style="display:flex;flex-direction:column;gap:14px;font-size:20px;line-height:1.75;">
                     <p style="margin:0">With our fleet of <a href="https://www.taiwanexcellence.org/en/award/product/1110216" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">award-winning</a> in-house 5-axis CNC machines, Pentacron by Hanretec is geared to meet challenging machining requirements. Our machines are developed, produced, and maintained in our own facility, and tried and tested by various partners.</p>
                     <p style="margin:0">We can machine punishing materials like ceramics and carbon fibre.</p>
                     <p style="margin:0">We can die cast parts to help cut down costs – we're not limited to billet machining.</p>

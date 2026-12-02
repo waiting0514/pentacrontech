@@ -7,7 +7,7 @@
 
 <footer class="ix-ft">
     <div class="ix-wrap">
-        <div class="ix-ft-top">
+        <!-- <div class="ix-ft-top">
             <div style="grid-column: span 6; display: flex; flex-direction: column; gap: 20px">
                 <a class="ix-logo" href="{{ lroute('home') }}">
                     <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M15 2 27 9v12l-12 7L3 21V9z" stroke="currentColor" stroke-width="1.6"/><path d="M15 9.5 21 13v6l-6 3.5L9 19v-6z" fill="#168BD2"/></svg>
@@ -23,7 +23,7 @@
                 @if($site?->contact_phone)<span>T <a href="tel:{{ preg_replace('/[^0-9+]/', '', $site->contact_phone) }}" style="color:inherit">{{ $site->contact_phone }}</a></span>@endif
                 @if($site?->contact_email)<span>E <a href="mailto:{{ $site->contact_email }}" style="color:inherit">{{ $site->contact_email }}</a></span>@endif
             </div>
-        </div>
+        </div> -->
 
         @php $hiddenNav = config('frontend.hidden_nav', []); @endphp
         <div class="ix-ft-cols">

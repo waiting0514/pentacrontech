@@ -113,7 +113,7 @@
 {{-- HERO --}}
 {{-- ============================================ --}}
 <section class="about-hero">
-    <img src="{{ asset('images/about-hero.png') }}"
+    <img src="{{ asset('images/about-hero.jpg') }}"
          alt="" class="about-hero-img" id="heroImg" loading="eager">
     <div class="relative z-10 ix-wrap w-full ix-dark">
         <div class="max-w-3xl">
