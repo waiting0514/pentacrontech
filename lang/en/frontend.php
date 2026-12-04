@@ -149,13 +149,13 @@ return [
     // About
     'about' => [
         'title' => 'About Us',
-        'meta_title' => 'About Min Zhe Industrial',
-        'meta_description' => 'Founded in 1972, Min Zhe Industrial Co., Ltd. specializes in jingle bells, metal hardware, seasonal decorations, and a wide range of craft materials including rhinestones, charms, and ribbons.',
+        'meta_title' => 'About Pentacron',
+        'meta_description' => 'Founded in 1972, Pentacron Co., Ltd. specializes in jingle bells, metal hardware, seasonal decorations, and a wide range of craft materials including rhinestones, charms, and ribbons.',
         'hero_subtitle' => 'Over 50 years of manufacturing excellence — evolving from jingle bells and metal hardware to become your comprehensive craft supply partner worldwide.',
 
         'story_label' => 'Our Story',
         'story_title' => 'Crafting Excellence Since 1972',
-        'story_p1' => 'Min Zhe Industrial Co., Ltd. was established in 1972, with early focus on the manufacturing of jingle bells and metal hardware. Over more than three decades, we expanded into seasonal decorations, building a strong foundation of expertise and consistent quality.',
+        'story_p1' => 'Pentacron Co., Ltd. was established in 1972, with early focus on the manufacturing of jingle bells and metal hardware. Over more than three decades, we expanded into seasonal decorations, building a strong foundation of expertise and consistent quality.',
         'story_p2' => 'To better support our customers in achieving their product goals, Min Zhe has evolved into a comprehensive supplier. Our product line now extends to craft materials including rhinestones, charms, ribbons, and more — offering flexible, all-in-one sourcing solutions to meet diverse market needs.',
         'story_p3' => 'From a jingle bell workshop to a global craft supply partner — over half a century of craftsmanship, quality, and dedication drives everything we do.',
 
@@ -174,7 +174,7 @@ return [
         'vision_desc' => 'To be the world\'s most trusted manufacturer and supplier of craft materials and seasonal decorations, recognized for quality, innovation, and long-lasting customer partnerships.',
 
         'value_title' => 'Core Values',
-        'value_desc' => 'Quality craftsmanship, integrity, and customer-centricity have defined Min Zhe Industrial for over 50 years. We believe that genuine, long-term partnerships create lasting value for both sides.',
+        'value_desc' => 'Quality craftsmanship, integrity, and customer-centricity have defined Pentacron for over 50 years. We believe that genuine, long-term partnerships create lasting value for both sides.',
 
         'team_label' => 'Our Team',
         'team_title' => 'The Craftspeople Behind Every Product',
