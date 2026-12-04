@@ -353,12 +353,21 @@ nav[role="navigation"] a:hover { background: var(--color-lsteel) !important; col
 .ix-banner { position: relative; width: 100%; background: var(--color-navy); min-height: clamp(360px, 45vw, 720px); }
 .ix-banner .swiper-slide img { width: 100%; height: auto; min-height: clamp(360px, 45vw, 720px); object-fit: cover; }
 
+/* ===== 後台編輯器 (Quill) 輸出的清單 ===== */
+/* Quill 2 的項目符號是 <ol><li data-list="bullet">，舊內容是 <ul><li>，兩種都要處理 */
+.rich-content ul, .rich-content ol { padding-left: 1.5em; margin: .6em 0 1em; }
+.rich-content ul { list-style: disc; }
+.rich-content ol { list-style: decimal; }
+.rich-content li[data-list="bullet"] { list-style-type: disc; }
+.rich-content li.ql-indent-1 { margin-left: 1.5em; }
+.rich-content li.ql-indent-2 { margin-left: 3em; }
+.rich-content li.ql-indent-3 { margin-left: 4.5em; }
+
 /* ===== Category page ===== */
 .ix-cat-desc { font-size: 15.5px; line-height: 1.8; color: #4A5868; max-width: 800px; }
 .ix-cat-desc p { margin: 0 0 1em; }
 .ix-cat-desc p:last-child { margin-bottom: 0; }
 .ix-cat-desc h2, .ix-cat-desc h3 { color: #071A2B; font-weight: 700; margin: 1.4em 0 .6em; }
-.ix-cat-desc ul, .ix-cat-desc ol { padding-left: 1.4em; margin: .6em 0 1em; }
 .ix-cat-desc li { margin-bottom: .3em; }
 .ix-cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 @media (max-width: 900px) { .ix-cat-grid { grid-template-columns: repeat(2, 1fr); } }

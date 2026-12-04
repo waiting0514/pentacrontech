@@ -62,7 +62,7 @@
         @endif
 
         {{-- Article Content --}}
-        <div class="prose prose-lg max-w-none">
+        <div class="rich-content prose prose-lg max-w-none">
             {!! $article->content !!}
         </div>
     </div>

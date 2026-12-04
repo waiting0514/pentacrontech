@@ -24,7 +24,7 @@
 
         {{-- Category description --}}
         @if($category->description)
-        <div class="ix-cat-desc">
+        <div class="ix-cat-desc rich-content">
             {!! $category->description !!}
         </div>
         @endif

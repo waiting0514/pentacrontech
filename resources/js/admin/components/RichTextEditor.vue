@@ -1,7 +1,6 @@
 <template>
     <div class="rich-text-editor" ref="wrapperEl">
-        <QuillEditor v-model:content="content" content-type="html" theme="snow" :toolbar="toolbarOptions"
-            @ready="onEditorReady" />
+        <QuillEditor theme="snow" :toolbar="toolbarOptions" @ready="onEditorReady" @textChange="onTextChange" />
 
         <!-- Resize overlay (shown when an image is selected) -->
         <div v-if="ov.show" class="img-ov"
@@ -21,49 +20,66 @@
 <script setup>
 import { ref, watch, onBeforeUnmount } from 'vue';
 import { uploadService } from '../../services';
-import { QuillEditor } from '@vueup/vue-quill';
+import { QuillEditor, loadQuill } from '@vueup/vue-quill';
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
-import Quill from 'quill';
 
-// ── Extend Image blot to preserve style attribute ─────────────────────────────
-const BaseImage = Quill.import('formats/image');
-class ResizableImage extends BaseImage {
-    static create(value) {
-        const node = super.create(typeof value === 'string' ? value : (value?.src ?? value));
-        if (value?.style) node.setAttribute('style', value.style);
-        return node;
-    }
-    static value(node) {
-        return { src: node.getAttribute('src'), style: node.getAttribute('style') || '' };
-    }
-    static formats(node) {
-        const f = super.formats(node);
-        f.style = node.getAttribute('style') || '';
-        return f;
-    }
-    format(name, value) {
-        if (name === 'style') {
-            value ? this.domNode.setAttribute('style', value) : this.domNode.removeAttribute('style');
-        } else {
-            super.format(name, value);
+// ── Quill 格式註冊 ────────────────────────────────────────────────────────────
+// 一律註冊在 loadQuill() 取得的 Quill 上：QuillEditor 用的是套件自帶的副本，
+// 直接 import 'quill' 會註冊到另一份，編輯器不會生效。
+
+// 字體大小用 inline style（而非 ql-size-* class），前台不需載入 Quill CSS 即可呈現。
+const FONT_SIZES = ['12px', '14px', '16px', '18px', '20px', '24px', '28px', '32px'];
+
+loadQuill().then((EditorQuill) => {
+    const SizeStyle = EditorQuill.import('attributors/style/size');
+    SizeStyle.whitelist = FONT_SIZES;
+    EditorQuill.register(SizeStyle, true);
+
+    // 讓圖片保留 style（拖曳縮放後的寬度）
+    const BaseImage = EditorQuill.import('formats/image');
+    class ResizableImage extends BaseImage {
+        static formats(node) {
+            const formats = super.formats(node);
+            if (node.hasAttribute('style')) formats.style = node.getAttribute('style');
+            return formats;
+        }
+        format(name, value) {
+            if (name === 'style') {
+                value ? this.domNode.setAttribute('style', value) : this.domNode.removeAttribute('style');
+            } else {
+                super.format(name, value);
+            }
         }
     }
-}
-ResizableImage.blotName = 'image';
-ResizableImage.tagName = 'IMG';
-Quill.register(ResizableImage, true);
-const Delta = Quill.import('delta');
+    EditorQuill.register(ResizableImage, true);
+});
 // ─────────────────────────────────────────────────────────────────────────────
 
 const props = defineProps({ modelValue: { type: String, default: '' } });
 const emit = defineEmits(['update:modelValue']);
 
-const content = ref(props.modelValue);
-watch(() => props.modelValue, v => { if (v !== content.value) content.value = v; });
-watch(content, v => emit('update:modelValue', v));
+// 不使用 v-model:content：它直接寫入 innerHTML，Quill 2 不認得舊內容的 <ul>，整段清單會遺失。
+// 改由 clipboard.convert 轉換後載入。
+let lastHtml = null;
+
+const loadContent = (html) => {
+    if (!quillInst || html === lastHtml) return;
+    lastHtml = html;
+    deselect();
+    quillInst.setContents(quillInst.clipboard.convert({ html: html || '' }), 'silent');
+    quillInst.history.clear(); // 載入內容不可被 Ctrl+Z 復原掉
+};
+
+const onTextChange = () => {
+    lastHtml = quillInst.root.innerHTML;
+    emit('update:modelValue', lastHtml);
+};
+
+watch(() => props.modelValue, loadContent);
 
 const toolbarOptions = [
     [{ header: [1, 2, 3, false] }],
+    [{ size: [false, ...FONT_SIZES] }],
     ['bold', 'italic', 'underline', 'strike'],
     [{ color: [] }, { background: [] }],
     [{ list: 'ordered' }, { list: 'bullet' }],
@@ -113,54 +129,18 @@ const endDrag = () => {
     document.removeEventListener('mousemove', onDrag);
     document.removeEventListener('mouseup', endDrag);
 
-    if (!activeImg || !quillInst) return;
-    const blot = Quill.find(activeImg);
-    if (!blot) return;
 
-    const index = quillInst.getIndex(blot);
-    const src   = activeImg.getAttribute('src')   || '';
-    const style = activeImg.getAttribute('style') || '';
-
-    // Replace the image in Quill's Delta with the updated value.
-    // updateContents fires text-change with 'user' source, so @vueup/vue-quill
-    // reads root.innerHTML and emits the correct HTML to the parent.
-    quillInst.updateContents(
-        new Delta().retain(index).delete(1).insert({ image: { src, style } }),
-        'user'
-    );
-
-    // The old DOM node is replaced; re-anchor the overlay to the new node.
-    const [leaf] = quillInst.getLeaf(index);
-    if (leaf?.domNode?.tagName === 'IMG') {
-        activeImg = leaf.domNode;
-        syncOverlay();
-    } else {
-        deselect();
-    }
+    // 拖曳時已直接改了 DOM 的 style，讓 Quill 同步這個變更即可。
+    // 不要刪除再插入圖片，否則連結、alt 等屬性會遺失。
+    quillInst?.update('user');
+    syncOverlay();
 };
 // ─────────────────────────────────────────────────────────────────────────────
 
 const onEditorReady = (quill) => {
     quillInst = quill;
 
-    // Preserve style attribute when pasting / loading HTML.
-    // Quill's default IMG matcher produces { insert: { image: 'url' } } (string).
-    // We convert it to { insert: { image: { src, style } } } so create() gets the style.
-    quill.clipboard.addMatcher('IMG', (node, delta) => {
-        const style = node.getAttribute('style');
-        if (style) {
-            delta.ops.forEach(op => {
-                if (op.insert?.image !== undefined) {
-                    if (typeof op.insert.image === 'string') {
-                        op.insert.image = { src: op.insert.image, style };
-                    } else if (op.insert.image && typeof op.insert.image === 'object') {
-                        op.insert.image.style = style;
-                    }
-                }
-            });
-        }
-        return delta;
-    });
+    loadContent(props.modelValue);
 
     // Image upload
     quill.getModule('toolbar').addHandler('image', () => {
@@ -209,6 +189,26 @@ onBeforeUnmount(() => {
 .rich-text-editor :deep(.ql-container) { min-height: 200px; font-size: 16px; }
 .rich-text-editor :deep(.ql-editor) { min-height: 200px; }
 .rich-text-editor :deep(.ql-editor img) { cursor: pointer; display: block; }
+
+/* Font size picker：Quill 內建只有 small / large / huge 的標籤 */
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-label::before),
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-item::before) { content: '預設大小'; }
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-label[data-value='12px']::before),
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-item[data-value='12px']::before) { content: '12px'; }
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-label[data-value='14px']::before),
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-item[data-value='14px']::before) { content: '14px'; }
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-label[data-value='16px']::before),
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-item[data-value='16px']::before) { content: '16px'; }
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-label[data-value='18px']::before),
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-item[data-value='18px']::before) { content: '18px'; }
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-label[data-value='20px']::before),
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-item[data-value='20px']::before) { content: '20px'; }
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-label[data-value='24px']::before),
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-item[data-value='24px']::before) { content: '24px'; }
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-label[data-value='28px']::before),
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-item[data-value='28px']::before) { content: '28px'; }
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-label[data-value='32px']::before),
+.rich-text-editor :deep(.ql-picker.ql-size .ql-picker-item[data-value='32px']::before) { content: '32px'; }
 
 /* Overlay */
 .img-ov {

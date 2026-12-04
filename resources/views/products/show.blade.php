@@ -104,7 +104,7 @@
                 @endif
 
                 {{-- Description --}}
-                <div class="prose prose-lg max-w-none mb-8">
+                <div class="rich-content prose prose-lg max-w-none mb-8">
                     {!! nl2br($product->description) !!}
                 </div>
 
